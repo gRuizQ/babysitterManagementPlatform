@@ -1,0 +1,38 @@
+version: "3.9"
+services:
+  mongodb:
+    image: mongo:7
+    container_name: babysitter-mongodb
+    restart: unless-stopped
+    ports:
+      - "27021:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  backend:
+    build:
+      context: ./backend
+    container_name: babysitter-backend
+    depends_on:
+      - mongodb
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/babysitter_platform
+      JWT_SECRET: ChangeThisSecretKeyForJwtSigningAndMakeItLongEnough123456
+      CORS_ALLOWED_ORIGINS: http://localhost:5173
+      UPLOAD_ROOT: /app/uploads
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./uploads:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: babysitter-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  mongodb_data:

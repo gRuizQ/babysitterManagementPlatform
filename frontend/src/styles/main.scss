@@ -1,0 +1,29 @@
+﻿:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f6f7fb;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.auth-card {
+  max-width: 460px;
+  width: 100%;
+}
+
+.page-section {
+  padding: 24px 0;
+}
+
+.text-truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
